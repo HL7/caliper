@@ -35,10 +35,10 @@ For two devices to truly understand each other, they need a shared way to descri
 
 The MDIB separates two things cleanly:
 
-- **Descriptors** — the *static* definition: what exists. "This device has a heart-rate metric, measured in bpm, with these alarm limits."
+- **Descriptors** — the relatively stable metadata: what exists. "This device has a heart-rate metric, measured in bpm."
 - **States** — the *dynamic* values: what is true right now. "Heart rate is currently 72 bpm; this alarm is currently present."
 
-If you come from software, the split will feel familiar: descriptors are like the *class definition* or blueprint, states are like the *live instance values*. Consumers can rely on the blueprint staying stable while the readings change beneath it.
+If you come from software, the split will feel familiar: descriptors are like the *class definition* or blueprint, states are like the *live instance values*. The blueprint can also change at runtime, for example when a device module is added or removed; consumers must process description-modification reports as well as state updates.
 
 Information is organised as a nested tree, which is easier than it looks:
 
