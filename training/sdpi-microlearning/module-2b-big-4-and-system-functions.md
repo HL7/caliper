@@ -1,77 +1,62 @@
 # Module 2b · The Big 4 Functions & System Functions
 
-> **Phase 1 — Getting Started**
-> ⏱ ~8 minutes · 👥 Mixed audience, especially newcomers to SDPi
-> 📋 **Prerequisites:** M2a · 🧩 Self-paced · Open & free via Caliper
+- **Phase:** 1, Getting Started
+- **Duration:** about 8 minutes
+- **Audience:** newcomers to SDPi
+- **Prerequisites:** M2a
 
-**Objective:** Explain the capabilities SDPi connectivity enables — the four core functions — and how several devices combine into clinician-meaningful system functions.
+**Objective:** explain the four core functions that SDPi provides and how several devices combine into a system function that is meaningful to clinicians.
 
-**You’ll learn to:** describe the Big 4 functions and the clinical value each delivers, explain system functions (CSF and SFC), and connect the model to a recognisable clinical scenario.
+After this module you can:
+
+- describe the four SDPi profiles and the clinical value of each;
+- explain what a system function is and how CSF and SFC relate;
+- explain why clinical context matters when devices cooperate.
 
 [← M2a Connectivity Fundamentals](module-2a-connectivity-fundamentals.md) · [Series overview](README.md) · Next: [M3 Interoperability Landscape →](module-3-interoperability-landscape.md)
 
 ---
 
-> 🔎 *Technical validation pending — being reviewed by Vector Informatik.*
+*Technical validation pending: this module is being reviewed by Vector Informatik.*
 
-Module 2a covered the first three moves — find, describe, exchange. This module covers the fourth and most clinically interesting one: **coordinate**. What can SDPi-connected devices actually *do* together?
+Module 2a covered how devices find each other, describe themselves and exchange data. This module covers what connected devices can do together.
 
-## The Big 4 functions: what they are and what each enables
+## The Big 4
 
-SDPi's capabilities are organised into a small number of core profiles. These are the "Big 4" — the functions that, together, cover the essentials of point-of-care interoperability. Each maps to a concrete clinical value.
+SDPi is organised into four profiles, often called the Big 4.
 
 | Profile | Function | What it enables |
 |---------|----------|-----------------|
-| **SDPi-P** | Plug-and-Trust onboarding | Secure device onboarding and trust establishment — identity, certificates and authorisation built in. The foundation everything else stands on. |
-| **SDPi-R** | Real-time Reporting | Live transmission of metrics and waveforms across connected devices, so a consumer always has a current, continuous picture. |
-| **SDPi-A** | Alerting & Notifications | Timely, limit-based alerts shared across devices to support faster clinical response — the subject of Module 8. |
-| **SDPi-xC** | External Control *(future)* | Secure external control of device functions — the basis of coordinated, closed-loop scenarios as the ecosystem matures (see Module 10). |
+| **SDPi-P** | Plug-and-Trust | Secure onboarding of a device and the establishment of trust: identity, certificates and authorisation. The other three profiles build on it. |
+| **SDPi-R** | Reporting | Reporting of medical data, such as metrics and waveforms, from a provider to its consumers, so that a consumer has a current picture of the device. |
+| **SDPi-A** | Alerting | Sharing of alerts between devices, so that an alarm reaches the people who need to act on it. Module 8 covers alerting. |
+| **SDPi-xC** | external Control (future) | Secure invocation of device functions from outside the device, which is the basis for coordinated and closed-loop scenarios. |
 
-The four are not four independent silos — they build on each other. SDPi-P is the prerequisite: nothing else happens until a device has joined the network and established trust. Reporting and alerting ride on that trusted connection, and external control sits deliberately last, because commanding another vendor's device carries the highest clinical risk and demands the most safety and regulatory maturity. That ordering is also, roughly, the order in which most products adopt them.
+The names are those of the IHE SDPi specification: SDPi-Plug-and-trust, SDPi-Reporting, SDPi-Alerting and SDPi-external Control. The R stands for Reporting, not for real-time.
 
-A simple way to remember them: **onboard securely (P)**, **report continuously (R)**, **alert reliably (A)**, and eventually **control safely (xC)**.
+The profiles build on each other. SDPi-P comes first, because nothing else happens until a device has joined the network and trust has been established. Reporting and alerting use that trusted connection. External control comes last. Commanding another vendor's device carries the highest clinical risk and needs the most mature safety case, and SDPi-xC is planned for a later release of the specification. Products tend to adopt the profiles in roughly the same order.
 
-> **⚑ Naming note**
-> The exact naming and scope of the Big 4 is being finalised with Caliper. The four capability areas above — secure onboarding, real-time reporting, alerting, and external control — are stable; the labels may be refined in the final spec.
+## System functions
 
-## System functions: CSF and SFC from a clinical workflow view
+Clinical value often comes from several devices delivering one capability together. This is a **system function**. Showing vital signs as an overlay on an endoscopic image is one: the oximeter contributes the data, the camera system contributes the display, and neither could do it alone.
 
-Real clinical value often comes not from one device, but from several devices cooperating to deliver a single clinical capability — a **system function**. Showing vital signs as an overlay on an endoscopic image is a system function: the oximeter contributes the data, the camera system contributes the display, and together they do something neither could alone.
+Delivering a patient's alarm to the handheld device of the responsible clinician is another. The bedside device detects the condition, the alerting infrastructure routes it, and the mobile device presents it. No single product is the function. It results from the cooperation of three, which is why it has to be specified.
 
-Another everyday example: delivering a patient's alarm to the *right* clinician's handheld, wherever they are. The bedside device detects the condition, the alerting infrastructure routes it, and the mobile device presents it — three participants, one clinical capability. No single vendor's box "is" the function; the function emerges from their cooperation, which is exactly why it needs to be specified and coordinated deliberately.
+Two terms describe this.
 
-Two roles help describe how a system function comes together, from the clinician's perspective rather than the wire's:
+- **CSF (Clinical System Function)** is the clinical capability that the system as a whole delivers, such as showing these vital signs on this display in this context. It is described in clinical terms, and no single device provides it alone.
+- **SFC (System Function Contribution)** is the function that one participant contributes towards a clinical system function. In the overlay example, the oximeter's contribution is the measurement and the camera system's contribution is the display.
 
-- **CSF — Clinician-Specified Function:** the clinical capability the care team actually wants ("show me these vitals, here, in this context"). It is framed in clinical terms, not protocol terms.
-- **SFC — System Function Coordinator:** the role that orchestrates the contributing devices so the specified function is delivered safely and consistently.
+Neither term names a coordinating device. A clinical system function is the sum of its contributions, and each participant is accountable for its own.
 
-At this introductory level the takeaway is simple: SDPi is built not just to move data, but to let multiple devices *combine* into clinician-meaningful functions, with clear allocation of responsibility for each contribution.
+System Function Contribution is defined in the IHE SDPi glossary, adapted from IEEE 11073-10700. How much more detail on CSF and SFC belongs in an introductory module is being confirmed with Caliper.
 
-> **⚑ Naming note**
-> CSF and SFC are presented here at an introductory level; their precise definitions and how much detail belongs at the intro stage are being confirmed with Caliper.
+## Clinical context
 
-## Clinical context and coordination — and why it matters
+Device data is safe to act on only if all participants agree which patient, which location and which clinical situation it belongs to. This shared information is the clinical context. An alarm, a waveform and a device setting must all refer to the same patient and the same episode of care.
 
-Device data is only safe to act on if everyone agrees **which patient, which location, and which clinical situation** it belongs to. That shared understanding is **clinical context**. Coordinating context across devices — so an alarm, a waveform and a setting all refer to the same patient and episode — is what separates genuine interoperability from a pile of disconnected feeds. SDPi treats context and coordination as first-class concerns precisely because getting them wrong is a patient-safety problem, not just a data problem.
-
-One failure mode makes the stakes vivid: a monitor is moved from bed 3 to bed 7 without its patient context being updated, and its alarms are now silently attributed to the wrong patient. Everything on the wire is technically correct — the data flows, the alarm fires — and yet the system is clinically wrong. This is why context management is profiled behaviour in SDPi, not an integration afterthought.
+Consider a monitor that is moved from bed 3 to bed 7 without its patient context being updated. Its alarms are now attributed to the wrong patient. The data is transmitted correctly and the alarm is raised, but the result is clinically wrong. An error in context is a patient-safety problem, which is why SDPi specifies how context is handled.
 
 ---
 
-## ✓ Learning outcomes
-
-By the end of this module you can:
-
-- Describe the Big 4 functions and the clinical value each delivers.
-- Explain what a system function is, and the roles of CSF and SFC.
-- Connect the connectivity model to a recognizable clinical use scenario.
-
-## What to do next
-
-You now understand how devices connect (2a) and what they can do together (2b). Next we zoom out: where does all of this sit within the full hospital interoperability picture — alongside EMRs, FHIR, DICOM and IHE?
-
-**→ Continue to [Module 3 · SDPi in the Clinical Interoperability Landscape](module-3-interoperability-landscape.md)**
-
----
-
-*Caliper SDPi Microlearning Series · Draft for Caliper review · v0.1 · 2026.*
+Next: [Module 3 · SDPi in the Clinical Interoperability Landscape](module-3-interoperability-landscape.md)

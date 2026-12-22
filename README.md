@@ -12,9 +12,9 @@ This repository holds the training material of the **Caliper Training Team**, fo
 
 | Course | Description | Modules | Status | Contributors |
 |---|---|:-:|---|---|
-| [SDPi Microlearning Series](training/sdpi-microlearning/README.md) | Short, standalone 10–15 minute modules giving every stakeholder an accessible entry point into SDPi | 7 drafted · 3 planned | 🟡 Draft for review — M2a, M2b and M5 pending technical validation | Critical Software, Vector Informatik |
+| [SDPi Microlearning Series](training/sdpi-microlearning/README.md) | Short, standalone 10–15 minute modules giving every stakeholder an accessible entry point into SDPi | 11 drafted · 1 planned | 🟡 Draft for review — M2a, M2b and M5 pending technical validation | Critical Software, Vector Informatik |
 
-*Last updated: November 2026*
+*Last updated: December 2026*
 
 ## Repository structure
 
@@ -26,17 +26,17 @@ caliper/
 └── training/
     └── sdpi-microlearning/
         ├── README.md               ← module list, status and links
-        ├── module-*.md             ← modules (source of truth)
-        └── docx/                   ← Word versions, generated from the Markdown
+        └── module-*.md             ← modules (source of truth)
 ```
 
 ## How to make changes
 
-1. **Edit the Markdown.** The `.md` modules are the source of truth — never edit the `.docx` files directly.
-2. **Regenerate the Word file** from the updated Markdown and replace it in `docx/`.
-3. **Update the status** of the module in the course `README.md` if it changed.
-4. **Add a line to [CHANGELOG.md](CHANGELOG.md)** under *Unreleased*.
-5. **Open a pull request** with a short description of what changed and why.
+1. **Edit the Markdown.** The `.md` modules are the single source of truth.
+2. **Update the status** of the module in the course `README.md` if it changed.
+3. **Add a line to [CHANGELOG.md](CHANGELOG.md)** under *Unreleased*.
+4. **Open a pull request** with a short description of what changed and why.
+
+Word versions are not kept in the repository at the moment; a new one will be generated from the Markdown after the current review is merged.
 
 Found a problem but don't want to edit? [Open an issue](https://github.com/HL7/caliper/issues) naming the module and section.
 

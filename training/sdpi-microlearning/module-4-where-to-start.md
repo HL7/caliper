@@ -1,108 +1,88 @@
 # Module 4 · But Where Do I Start?
 
-> **Phase 1 — Getting Started**
-> ⏱ ~15 minutes · 👥 Vendors and teams beginning an SDPi initiative · Builds on Modules 1–3
-> 📋 **Prerequisites:** M1–M3 · 🧩 Self-paced · Open & free via Caliper
+- **Phase:** 1, Getting Started
+- **Duration:** about 15 minutes
+- **Audience:** vendors and teams beginning an SDPi initiative
+- **Prerequisites:** M1 to M3
 
-**Objective:** Provide a practical starting roadmap tailored to the role and context of the learner — turning orientation into first action.
+**Objective:** give each role a practical starting point and identify the first decisions a team has to make.
 
-**You’ll learn to:** identify the right first steps for your role, the minimum decisions before starting, and where to find help in the Caliper ecosystem.
+After this module you can:
+
+- identify the first steps for your role;
+- name the decisions that have to be made before implementation starts;
+- find resources and contacts in the Caliper community.
 
 [← M3 Interoperability Landscape](module-3-interoperability-landscape.md) · [Series overview](README.md) · Next: [M5 Intro to Gazelle & Caliper Testing →](module-5-gazelle-caliper-testing.md)
 
 ---
 
-By now you understand what SDPi is, how it connects devices, and where it fits. The question every team asks next is the same: *"We want to do this — but where do we actually start?"* This module answers that, by role.
+Modules 1 to 3 explained what SDPi is, how it connects devices and where it fits. This module is about how a team gets started.
 
-## The honest starting point
+## There is no single first step
 
-There is no single "step 1" for SDPi, because the right first move depends on who you are and what you're trying to decide. A regulatory lead, a firmware engineer and a product manager need different things on day one. So instead of one roadmap, start by finding **your** entry point below, then converge on a small set of shared first decisions.
+The right first step depends on your role. A regulatory lead, a firmware engineer and a product manager need different things at the start. Find your role in the table below, then work with the rest of the team towards the shared decisions at the end of this module.
 
-> **⌗ Key idea**
-> Don't try to boil the ocean. The goal of "getting started" is not to implement SDPi — it's to reach **implementation readiness**: enough shared understanding and a few committed decisions that real work can begin without expensive backtracking.
+The aim at this stage is implementation readiness, which means a shared understanding and a few firm decisions, so that implementation can start without having to be redone later. It does not yet mean implementing SDPi.
 
 ## Getting started by role
 
-| Your role | Your first job | Where to look |
-|-----------|----------------|---------------|
-| **Management** | Understand the strategic case and commit to an enablement budget and timeline. | M1 (why now), M3 (value case beyond compliance) |
-| **Product** | Define which clinical use cases and which of the Big 4 functions your product must support. | M2b (Big 4), M3 (cross-departmental workflows) |
-| **Architecture** | Decide the connectivity option (external module, native, or gateway) and how you'll bridge to the enterprise. | M3 (gateways) |
-| **Development** | Get hands-on with a stack; design the MDIB first; stand up a provider + consumer. | M2a (MDIB), M9 (libraries) |
-| **QA / Test** | Plan how conformance and interoperability will be verified — early, not at the end. | M5 (testing ecosystem) |
-| **Regulatory / Quality** | Frame the evidence and claims strategy; separate conformance from clearance. | M6 (regulatory overview) |
-| **Clinical / Safety** | Anchor the work in real clinical scenarios and risk control, especially alerting. | M3 (workflows), M8 (alerting) |
+| Role | First task | Where to look |
+|------|------------|---------------|
+| **Management** | Understand the strategic case, and commit a budget and a timeline. | M1 (why it matters now), M3 (clinical value) |
+| **Product** | Define which clinical use cases and which of the four profiles the product must support. | M2b (Big 4), M3 (care settings) |
+| **Architecture** | Choose the connectivity option (external module, native or gateway) and the connection to the enterprise. | M0 (three options), M3 (gateways) |
+| **Development** | Try out a stack, design the MDIB first, and set up a provider and a consumer. | M2a (MDIB), M9 (libraries) |
+| **QA and test** | Plan how conformance and interoperability will be verified, from the start of the project. | M5 (testing) |
+| **Regulatory and quality** | Define the evidence and claims strategy, and keep conformance and clearance apart. | M6 (regulatory overview) |
+| **Clinical and safety** | Tie the work to real clinical scenarios and to risk control, especially for alerting. | M3 (care settings), M8 (alerting) |
 
-## What an enablement path looks like
+## Four stages
 
-Across roles, successful teams move through four stages — each with a clear exit criterion:
+Teams usually move through four stages, each with an exit criterion.
 
-1. **Explore** — Build shared vocabulary and a realistic picture of SDPi. *Exit when leadership and the core team can explain the value case and the Big 4 in their own words.*
-2. **Orient** — Map SDPi to your specific product, use cases and constraints. *Exit when you've chosen target profiles, a connectivity option, and the clinical scenarios you'll support.*
-3. **Prototype** — Stand up a minimal provider + consumer, design the MDIB, prove discovery works. *Exit when you can demonstrate two participants exchanging data, ideally cross-implementation.*
-4. **Reach readiness** — Add testing, security and regulatory framing; produce a credible plan. *Exit when you have a time-bound implementation plan (the subject of M9).*
+1. **Explore.** Build a shared vocabulary and a realistic picture of SDPi. Move on when leadership and the core team can explain the value and the four profiles in their own words.
+2. **Orient.** Map SDPi to your product, use cases and constraints. Move on when you have chosen the target profiles, a connectivity option and the clinical scenarios to support.
+3. **Prototype.** Set up a minimal provider and consumer that authenticate each other, design the MDIB and show that discovery works. Move on when two participants exchange data, ideally using two different implementations.
+4. **Reach readiness.** Plan the testing, the production security set-up and the regulatory approach, and write an implementation plan with dates. Module 9 covers the plan.
 
-> **◎ A recommended first reference**
-> A practical orientation many newcomers find useful is **Stefan Schlichting's SDPi/SDC overview** ("Interoperability with SDC"), which frames the use cases, the standards family, and the Plug-and-Trust vision in one accessible sitting.
+A good first reference is the overview in the [IHE SDPi specification](https://profiles.ihe.net/DEV/SDPi/index.html), which introduces the use cases, the standards family and the four profiles.
 
-## Common false starts — and how to avoid them
+## Common false starts
 
-Almost as useful as knowing where to start is knowing where teams typically start *wrong*:
+- **Writing code before choosing use cases.** Without a defined clinical scenario, the MDIB takes its shape from the codebase and has to be redesigned later.
+- **Treating SDPi as one more message format.** A team that thinks in HL7 V2 messages will miss the service-oriented, two-way nature of SDPi and will pay too little attention to discovery, subscriptions and context.
+- **Postponing security.** Certificates, identity and authorisation shape the architecture, and adding them afterwards is difficult.
+- **Leaving testing until integration.** Problems with discovery, latency and mismatched handles are cheap to find early and expensive to find late (see Module 5).
 
-- **Writing code before choosing use cases.** A provider with no defined clinical scenario produces an MDIB shaped by the codebase rather than the clinical need — and gets redesigned later.
-- **Treating SDPi as "just another message format."** Teams that map it onto their existing HL7 mental model miss the service-oriented, bi-directional nature and under-design discovery, subscriptions and context.
-- **Deferring security to "later."** Plug-and-Trust is not an add-on: certificates, identity and authorisation shape the architecture, and retrofitting them is painful.
-- **Leaving testing until integration.** As Module 5 shows, the expensive failures — discovery, latency, mismatched handles — are precisely the ones that early testing catches cheaply.
+## What enabling a product involves
 
-## What "enabling a product" actually involves
+Enabling a product takes more than writing code.
 
-Enablement is broader than writing code. In practice it combines:
+- **Education.** The team needs a shared baseline. This series is one part of that.
+- **Libraries and stacks.** Existing SDC implementations can be reused (see Module 9).
+- **Tools.** Test tools and simulators check behaviour before deployment (see Module 5).
+- **Community events.** At plugathons and connectathons you test against other vendors' implementations.
 
-- **Education** — getting the team to a shared baseline (this series is part of that).
-- **Open libraries and stacks** — reusing proven SDC implementations rather than building from zero (see M9).
-- **Tools** — test tooling and simulators to validate behaviour before customer deployment (see M5).
-- **Community events** — hackathons and projectathons where you test against other vendors and learn fast.
+## Where to find help
 
-## What's available, from whom, and where
+- **The Caliper community.** Questions can be asked on the [Caliper mailing list](https://lists.hl7.org/wws/info/caliper-accelerator), where other members have often met the same problem.
+- **The wider community.** The SDC, SDPi and IHE communities, including OR.NET, publish reference material and run the testing events.
+- **Testing resources.** Gazelle, the open-source SDC tools, plugathons and connectathons (see Module 5).
 
-You are not starting alone. The Caliper ecosystem exists precisely to shorten this path:
+## Four decisions to make first
 
-- **Caliper member services** — member organisations (including Critical Software and Vector Informatik) offer education, stacks, integration support and testing expertise.
-- **Community resources** — the broader SDC/SDPi and IHE community, OR.NET heritage, and shared reference material.
-- **Testing infrastructure** — Gazelle-based tooling and projectathon events (M5).
+Make these four decisions explicit and write them down.
 
-When in doubt about a specific capability, the fastest route is usually to ask a Caliper member who has done it before, rather than rediscovering it.
+1. **Scope.** Which clinical use cases and which of the four profiles are in the first version? Every function you leave for later reduces the work now.
+2. **Connectivity option.** External module, native or gateway (see Module 0)? This is the hardest decision to reverse, because it affects hardware, certification and cost.
+3. **Build or buy.** Will you adopt an existing stack or build your own (see Module 9)? This sets the timeline and the maintenance effort for years.
+4. **MDIB ownership.** Who owns the MDIB design, and when is it reviewed? The MDIB is the product's public contract, and without an owner it tends to be redesigned.
 
-## Recommended first decisions for a new product team
+Other choices can change later. These four determine the cost of what follows.
 
-If you do nothing else after this module, make these four decisions explicit and write them down:
-
-1. **Scope** — which clinical use cases and which of the Big 4 functions are in v1? *This bounds everything else: every function you defer is complexity you don't pay for yet.*
-2. **Connectivity option** — external module, native, or gateway? *This is the hardest decision to reverse — it shapes hardware, certification and cost.*
-3. **Build vs. buy** — will you adopt an existing stack or build? (M9) *This sets your timeline and your maintenance burden for years.*
-4. **MDIB-first** — who owns the MDIB design, and when does it get reviewed? *This is your public contract; an unowned MDIB is a redesign waiting to happen.*
-
-Everything else can evolve; these four shape the cost of everything that follows.
-
-> **◎ M4 vs. M9**
-> This module is about *orientation* — finding your starting point and the first decisions. The *execution* detail (build-vs-buy, libraries, architecture patterns, a maturity roadmap) lives in **Module 9** *(coming soon)*.
+This module is about finding a starting point and making the first decisions. Execution (build or buy, libraries, architecture patterns and a roadmap) is the subject of [Module 9](module-9-implementation-pathways.md).
 
 ---
 
-## ✓ Learning outcomes
-
-By the end of this module you can:
-
-- Identify the right first steps for your specific stakeholder role.
-- Understand the minimum decisions required before starting.
-- Know where to find resources and who to contact in the Caliper ecosystem.
-
-## What to do next
-
-You have a starting roadmap. **Phase 2 (Implementation Readiness)** turns it into capability. Begin with the testing ecosystem — because knowing how your work will be verified shapes how you build it.
-
-**→ Continue to [Module 5 · Intro to Gazelle & Caliper Testing](module-5-gazelle-caliper-testing.md)**
-
----
-
-*Caliper SDPi Microlearning Series · Draft for Caliper review · v0.1 · 2026.*
+Next: [Module 5 · Intro to Gazelle & Caliper Testing](module-5-gazelle-caliper-testing.md)
