@@ -21,6 +21,7 @@ All notable changes to this repository are documented here, following [Keep a Ch
 - M5: PAT and CAT are Plugathon and Connectathon events, and preparatory testing is its own step (review of #2); Gemini is the joint HL7–IHE programme, not a test tool (review of #3).
 - M6: the EU CRA excludes products covered by the EU MDR or IVDR (review of #2).
 - M4, M5 and M6 link to the newly added modules instead of "coming soon".
+- M8: limits apply to limit alert conditions only; other conditions are evaluated without a source metric or limits (review of #3).
 
 ### Removed
 - SDPi Microlearning Word files — outdated against the Markdown modules; a new Word version will be generated after this review is merged.

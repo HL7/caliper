@@ -47,9 +47,9 @@ You will also meet two terms from IEC 60601-1-8, **DIS** and **DAS**. They are n
 
 ## How alert information flows
 
-1. **Initialisation.** A consumer reads the alert conditions, their limits and their current states from the provider's MDIB. Nothing is assumed. When a consumer joins a running provider, an alarm may already be present, or its activation may be paused or off.
-2. **Evaluation.** The provider checks each metric update against the limits that are active and updates the presence of the condition.
-3. **Notification.** When the state of an alert changes, consumers are notified of the condition, its presence, its limits, its activation state and the time of determination.
+1. **Initialisation.** A consumer reads the alert conditions and their current states from the provider's MDIB, including the limits of any limit alert conditions. Nothing is assumed. When a consumer joins a running provider, an alarm may already be present, or its activation may be paused or off.
+2. **Evaluation.** The provider evaluates each condition in the way that fits it. For a limit alert condition, it checks each update of the source metric against the limits that are active. Other conditions, such as a disconnected sensor, have no source metric and no numeric limits, and the device detects them itself. In both cases the provider updates the presence of the condition.
+3. **Notification.** When the state of an alert changes, consumers are notified of the condition, its presence, its activation state and the time of determination. For a limit alert condition the notification also carries its limits.
 
 The alarm definitions, limits and types are part of the MDIB (see Module 2a). A modelling error in the MDIB is therefore a safety-relevant error.
 
