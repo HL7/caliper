@@ -43,8 +43,8 @@ Teams usually move through four stages, each with an exit criterion.
 
 1. **Explore.** Build a shared vocabulary and a realistic picture of SDPi. Move on when leadership and the core team can explain the value and the four profiles in their own words.
 2. **Orient.** Map SDPi to your product, use cases and constraints. Move on when you have chosen the target profiles, a connectivity option and the clinical scenarios to support.
-3. **Prototype.** Set up a minimal provider and consumer, design the MDIB and show that discovery works. Move on when two participants exchange data, ideally using two different implementations.
-4. **Reach readiness.** Add testing, security and the regulatory approach, and write an implementation plan with dates. Module 9 covers the plan.
+3. **Prototype.** Set up a minimal provider and consumer that authenticate each other, design the MDIB and show that discovery works. Move on when two participants exchange data, ideally using two different implementations.
+4. **Reach readiness.** Plan the testing, the production security set-up and the regulatory approach, and write an implementation plan with dates. Module 9 covers the plan.
 
 A good first reference is the overview in the [IHE SDPi specification](https://profiles.ihe.net/DEV/SDPi/index.html), which introduces the use cases, the standards family and the four profiles.
 

@@ -69,9 +69,9 @@ Include the testing stages of Module 5 in the plan from the start. Test on your 
 
 ## A staged roadmap
 
-1. **Foundations.** Design the MDIB. Verify WS-Discovery (multicast, network adapter, firewall). Set up a provider and a consumer, and measure the latency of live data.
+1. **Foundations.** Design the MDIB. Verify WS-Discovery (multicast, network adapter, firewall). Set up a provider and a consumer that authenticate each other with mutual TLS, using development certificates with the right EKU entries, and measure the latency of live data.
 2. **Working prototype.** Implement the target profiles. Build a simulation mode, so that development and testing do not depend on physical devices. Test against the published test definitions.
-3. **Hardening.** Add the security model (mutual TLS, certificates, EKU and certificate lifecycle). Model alerting with care. Keep the configuration in one documented place.
+3. **Hardening.** Put the production certificate lifecycle in place (issuing, renewal and revocation), and test how the system behaves when trust fails, for example with an expired or revoked certificate. Model alerting with care. Keep the configuration in one documented place.
 4. **Interoperability evidence.** Take part in a plugathon, then in Connectathon testing or a projectathon, and fix what those events reveal.
 5. **Deployment readiness.** Complete conformity assessment, settle how the regulatory evidence is presented (see Module 6) and plan the rollout.
 
