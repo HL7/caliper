@@ -1,103 +1,90 @@
 # Module 6 · Regulatory Overview
 
-> **Phase 3 — Deployment Readiness**
-> ⏱ ~10 minutes · 👥 Regulatory, quality, product and architecture stakeholders
-> 📋 **Prerequisites:** none (M1 helpful) · 🧩 Self-paced · Open & free via Caliper
+- **Phase:** 3, Deployment Readiness
+- **Duration:** about 10 minutes
+- **Audience:** regulatory, quality, product and architecture roles
+- **Prerequisites:** none (M1 helpful)
 
-**Objective:** Frame the regulatory conversation for SDPi clearly and without overpromising.
+**Objective:** set out what SDPi conformance does and does not mean for regulatory purposes.
 
-**You’ll learn to:** explain why conformance is not clearance, how interoperability evidence feeds a submission, and why you need a product-specific regulatory strategy.
+After this module you can:
 
-[← M5 Gazelle & Caliper Testing](module-5-gazelle-caliper-testing.md) · [Series overview](README.md) · Next: M7 Cybersecurity & Plug-and-Trust *(coming soon)*
+- explain why conformance to a standard is not regulatory clearance;
+- explain how interoperability evidence contributes to a submission;
+- explain why each product needs its own risk-based regulatory strategy.
+
+[← M5 Gazelle & Caliper Testing](module-5-gazelle-caliper-testing.md) · [Series overview](README.md) · Next: [M7 Cybersecurity & Plug-and-Trust →](module-7-cybersecurity-plug-and-trust.md)
 
 ---
 
-> **ℹ️ Not legal or regulatory advice**
-> This module builds shared understanding so engineering, product and regulatory teams can talk to each other. It is **not** regulatory advice. Treatment varies by device class, claims, and jurisdiction — confirm specifics with your regulatory function and the relevant authority.
+> **Not legal or regulatory advice.** This module gives engineering, product and regulatory teams a shared understanding. It is not regulatory advice. Requirements differ by device class, by the claims made and by jurisdiction. Confirm the specifics with your regulatory function and the relevant authority.
 
-SDPi work generates strong interoperability evidence. The risk is in how that evidence is *described*. This module helps you make accurate claims and avoid the overpromising that creates audit and credibility problems later.
+SDPi work produces strong evidence of interoperability. The risk lies in how that evidence is described. This module helps teams make accurate claims.
 
-## The principle that frames everything: conformance is not clearance
+## Conformance is not clearance
 
-The single most important regulatory message about SDPi:
+Conformance to a standard is not regulatory clearance. Conformance to SDPi shows that a device behaves as the profile requires. It does not, by itself, make the device approved, cleared or safe for a particular clinical use. Conformance evidence is an input to a regulatory submission and does not replace one.
 
-> **⌗ Key principle**
-> **Standards conformance alone does not equal regulatory clearance.** Conforming to SDPi proves your device behaves as the profile requires. It does *not*, by itself, make a device approved, cleared, or safe for a specific clinical use. Conformance is an input to a regulatory submission, not a substitute for one.
+## Interoperability claims need boundaries and evidence
 
-## Why interoperability claims need evidence and clear boundaries
+An interoperability claim is a claim about the behaviour of a system, and regulators expect it to be bounded and supported by evidence. The statement that a device is interoperable says little unless it also states with what, under which profile and options, for which functions, and within which system boundary. A defensible claim starts from a precise boundary: what the device is responsible for and what it is not.
 
-An interoperability claim is a claim about *system behaviour*, and regulators expect it to be bounded and evidenced. "Our device is interoperable" is meaningless without answering: interoperable with what, under which profile and options, doing which functions, within which system boundary? Defining that boundary precisely — what is inside your device's responsibility and what is not — is the foundation of a defensible claim.
+Compare two claims. A vague one: "The device is SDC/SDPi interoperable." A bounded one: "The device implements the SDPi [profile and options], acting as a provider of [these functions], verified against [these test definitions]. The behaviour of a system that combines it with other devices is outside the device's own claims." The second can be audited, and it is clear about its limits.
 
-The difference is easiest to see side by side. A vague claim says: *"The device is SDC/SDPi interoperable."* A well-bounded claim says something like: *"The device implements the SDPi [profile/option set], acting as a provider of [these functions], verified against [these test definitions]; system-level behaviour when combined with other devices is outside the device's own claims."* The second version is longer — and defensible, auditable, and honest about its limits.
+## What testing to the interface covers
 
-## What "test to interface" means — and what it does not cover
+Testing to the interface means verifying that a device implements the SDPi interface correctly: the right transactions, the right MDIB content and conformant behaviour at the boundary. This is necessary.
 
-**Testing to the interface** means verifying that your device correctly implements the SDPi interface: the right transactions, the right MDIB content, conformant behaviour at the boundary. That is valuable and necessary.
+It does not cover the clinical safety and effectiveness of a system function delivered by several devices, the behaviour of the other participants, or the risks that arise only when devices are combined in a particular clinical workflow. Interface conformance is necessary for a clinical claim but not sufficient.
 
-What it does **not** cover: the clinical safety and effectiveness of the *overall system function* delivered by multiple devices, the behaviour of the other participants, or the risks that emerge only when devices are combined in a specific clinical workflow. Interface conformance is necessary but not sufficient for a clinical claim.
+## What "submission ready" should mean
 
-## What "regulatory submission ready" should — and shouldn't — imply
+| It should mean | It should not mean |
+|----------------|--------------------|
+| Structured conformance and interoperability evidence exists | The device is cleared or approved |
+| System boundaries and claims are defined | Conformance alone proves clinical safety or effectiveness |
+| The evidence contributes to a submission package | No product-specific risk analysis is needed |
+| Standards used can be traced to the claims made | The same package works unchanged in every market |
 
-| It **should** imply | It should **not** imply |
-|---------------------|-------------------------|
-| You have structured conformance and interoperability evidence | That the device is cleared or approved |
-| Clear system boundaries and defined claims | That clinical safety/effectiveness is proven by conformance alone |
-| Evidence that contributes to a submission package | That no risk analysis specific to your product is needed |
-| Traceability between standards used and claims made | That the same package works for every market unchanged |
+Use the term with care, and state what the SDPi evidence does and does not establish.
 
-Using "submission ready" loosely is a common trap — be precise about what your SDPi evidence does and does not establish.
+## Plug-and-Trust and regulators
 
-## The open question: will the FDA ever approve a Plug-and-Trust device?
+Whether a regulator such as the FDA will clear or approve a "Plug-and-Trust device" as such is an open question in the community. Plug-and-Trust describes devices that join a network and cooperate automatically, with trust established by design. Regulators evaluate defined devices that make defined claims and have defined risk controls. The difficulty is less in the technology than in assigning accountability and risk control for a system whose composition is not known in advance.
 
-This is a genuinely open question in the community, and it's worth understanding what it really asks. Plug-and-Trust envisions devices that join and cooperate *automatically*, with trust established by design. Regulators, however, evaluate defined devices making defined claims with defined risk controls. The hard part isn't the technology — it's framing accountability and risk control for a system whose exact composition isn't known in advance. The realistic near-term path is product-by-product clearance of devices that *support* SDPi functions, with the system-level "plug-and-trust" assurance evolving alongside regulatory thinking — rather than a single blanket approval of "a Plug-and-Trust device."
+For now, the realistic path is clearance product by product for devices that support SDPi functions, while the assurance of the combined system develops together with regulatory thinking.
 
-## Conformance, risk controls and product claims — how they relate
+## Conformance, risk controls and claims
 
-Think of three connected layers:
+Three things depend on each other.
 
-- **Standards conformance** — you implement SDPi correctly (verified via M5 testing).
-- **Risk controls** — you identify and mitigate the hazards your product introduces or relies on, including those at the interoperability boundary (alerting is a prime example — see M8).
-- **Product claims** — what you tell the market and the regulator, bounded by the two layers above.
+- **Conformance.** The product implements SDPi correctly, verified by the testing described in Module 5.
+- **Risk controls.** The manufacturer identifies and mitigates the hazards that the product introduces or relies on, including those at the interoperability boundary. Alerting is a clear example (see Module 8).
+- **Product claims.** What the manufacturer tells the market and the regulator, within the limits set by the first two.
 
-Claims must be *supported by* risk controls and conformance evidence — never run ahead of them.
+Claims have to be supported by risk controls and conformance evidence, and must not go beyond them.
 
-## Frameworks you'll encounter
+## Frameworks you will meet
 
-These are the standards and regulations commonly relevant to connected, interoperable medical devices. Map your work to the ones that apply to your device and market:
+These regulations and standards are commonly relevant to connected, interoperable medical devices. Identify the ones that apply to your device and market.
 
-| Framework | Concerns |
-|-----------|----------|
-| **EU MDR** | Medical Device Regulation — data integrity, cybersecurity, clinical safety |
-| **EU CRA** | Cyber Resilience Act — security obligations for connected products |
+| Framework | Subject |
+|-----------|---------|
+| **EU MDR** | Medical Device Regulation: general safety and performance requirements, including IT security |
+| **EU CRA** | Cyber Resilience Act: security obligations for connected products. Products covered by the EU MDR or IVDR are excluded (Art. 2(2)), so the CRA adds no obligations for the medical device itself. It can still apply to other, non-medical connected products in the same ecosystem. |
 | **IEC 62443-4-1** | Secure product development lifecycle |
-| **IEC 81001-5-1** | Health software security in the product lifecycle |
-| **IEC TR 60601-4-5** | Safety-related technical security for medical devices |
-| **ISO/IEC 80001** | Risk management for IT networks incorporating medical devices |
-| **ISO 27001** | Information security management |
-| **FDA cybersecurity guidance** | Pre-/post-market cybersecurity, patching and vulnerability disclosure |
+| **IEC 81001-5-1** | Security of health software across the product lifecycle |
+| **IEC TR 60601-4-5** | Safety-related technical security specifications for medical devices |
+| **IEC 80001-1** | Risk management for IT networks that incorporate medical devices |
+| **ISO/IEC 27001** | Information security management |
+| **FDA cybersecurity guidance** | Premarket and postmarket cybersecurity, including patching and vulnerability disclosure |
 
-## Positioning SDPi within a regulatory evidence strategy
+## SDPi in a regulatory evidence strategy
 
-SDPi conformance and interoperability testing are powerful *inputs* to your evidence package: they demonstrate disciplined, standards-based interface behaviour. Position them as part of a **risk-based, product-specific** strategy — combined with your own hazard analysis, clinical evaluation and security case — rather than as the whole story.
+SDPi conformance and interoperability testing are inputs to the evidence package. They show that the interface behaves in a disciplined, standards-based way. Treat them as one part of a risk-based strategy for the specific product, together with your own hazard analysis, clinical evaluation and security case.
 
-Two practical habits make this dramatically easier. First, involve the regulatory function *early* — when use cases and claims are being chosen, not when the evidence package is being assembled — so the claims strategy shapes the engineering work instead of chasing it. Second, capture evidence as you go: test reports, MDIB design rationale, traceability from profile requirements to verification results. Evidence reconstructed at submission time is always weaker, and more expensive, than evidence collected while the work was happening.
-
----
-
-## ✓ Learning outcomes
-
-By the end of this module you can:
-
-- Understand that standards conformance alone does not equal regulatory clearance.
-- Explain how interoperability evidence contributes to a submission package.
-- Identify the need for a risk-based, product-specific regulatory strategy.
-
-## What to do next
-
-Regulatory claims rest on risk controls — and in connected devices, security is one of the biggest. Next, the trust foundations that make Plug-and-Trust trustworthy.
-
-**→ Module 7 · Cybersecurity & Plug-and-Trust is coming soon.** Meanwhile, see the [series overview](README.md) for the full learning path.
+Two practices help. First, involve the regulatory function when use cases and claims are being chosen, so that the claims strategy guides the engineering work. Second, collect evidence as the work proceeds: test reports, the rationale for the MDIB design, and traceability from profile requirements to verification results. Evidence reconstructed at submission time is weaker and costs more.
 
 ---
 
-*Caliper SDPi Microlearning Series · Draft for Caliper review · v0.1 · 2026.*
+Next: [Module 7 · Cybersecurity & Plug-and-Trust](module-7-cybersecurity-plug-and-trust.md)

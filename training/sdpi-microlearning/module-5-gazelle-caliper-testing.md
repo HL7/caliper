@@ -1,88 +1,76 @@
 # Module 5 · Intro to Gazelle and Caliper Testing
 
-> **Phase 2 — Implementation Readiness**
-> ⏱ ~10 minutes · 👥 Developers, testers, technical leads and product managers
-> 📋 **Prerequisites:** M4 · 🧩 Self-paced · Open & free via Caliper
+- **Phase:** 2, Implementation Readiness
+- **Duration:** about 10 minutes
+- **Audience:** developers, testers, technical leads and product managers
+- **Prerequisites:** M4
 
-**Objective:** Show how the Caliper testing ecosystem supports SDPi adoption from development through deployment.
+**Objective:** show how testing supports SDPi adoption, from development to deployment.
 
-**You’ll learn to:** recognise the SDPi/Caliper testing stages, connect tooling to deployment readiness, and treat testing events as an enablement asset.
+After this module you can:
+
+- name the stages of SDPi testing and what each one demonstrates;
+- explain what Gazelle and Gemini are, and which tools are used for testing;
+- decide what to test first in your own implementation.
 
 [← M4 But Where Do I Start?](module-4-where-to-start.md) · [Series overview](README.md) · Next: [M6 Regulatory Overview →](module-6-regulatory-overview.md)
 
 ---
 
-> 🔎 *Technical validation pending — being reviewed by Vector Informatik.*
+*Technical validation pending: this module is being reviewed by Vector Informatik.*
 
-A profile is only as good as your ability to prove you conform to it. This module introduces the tooling and events that make SDPi conformance and interoperability **verifiable** — and explains why you should engage with them early, not at the end.
+A profile is useful only if conformance to it can be demonstrated. This module introduces the tools and events used to test SDPi implementations and explains why testing should start early.
 
-## Why structured test tooling matters before deployment
+## Why structured testing matters
 
-Interoperability bugs are cheap to find in a test harness and very expensive to find at a customer site. Field experience is blunt about where the pain concentrates: discovery misconfiguration, real-time latency, and mismatched MDIB handles cause most lost time — and all are catchable with the right tooling, run early. Structured testing converts "we think it interoperates" into "we have demonstrated it interoperates, repeatably."
+Interoperability defects are cheap to find in a test environment and expensive to find at a customer site. The defects that cost the most time are discovery misconfiguration, latency of live data and mismatched MDIB handles. All three can be found early with the right tools.
 
-That word *repeatably* is doing real work. SDPi testing is built around published **test definitions**: each one states the preconditions, the steps, and the observable behaviour a conformant implementation must show. Because the definitions are shared, two vendors who have never met can test against the same yardstick — and a regulator or customer can understand exactly what "passed" means.
+SDPi testing is built on published test definitions. Each one states the preconditions, the steps and the observable behaviour that a conformant implementation must show. Because the definitions are shared, two vendors that have never worked together test against the same criteria, and a customer or a regulator can see what a passed test means. The tests can also be repeated at any time.
 
-> **⌗ Key idea**
-> Testing in SDPi is not a final gate — it's a development accelerator. The teams that test discovery and measure latency on day one ship faster than those that defer testing to integration.
+Teams that test discovery and measure latency from the start avoid meeting these problems for the first time during integration.
 
-## What Gazelle is
+## Gazelle
 
-**Gazelle** is the open testing platform long used by the **IHE** community to support interoperability testing — managing test definitions, partner registration, conformance checks and the logistics of testing events. Because SDPi is an IHE profile family, Gazelle is the natural foundation for SDPi conformance and interoperability testing: it gives vendors a common, neutral place to validate that their implementation behaves as the profile requires.
+**Gazelle** is the open test platform used by the IHE community. It manages test definitions, the registration of participants, conformance checks and the organisation of testing events. SDPi is an IHE profile family, so Gazelle is the platform used for SDPi testing at IHE Connectathons.
 
-## Gemini today, and the evolution toward Caliper tooling
+## Gemini and Caliper tooling
 
-The tooling is evolving. **Gemini** represents the current generation of SDC/SDPi test support, and the trajectory is toward **Caliper-hosted tooling** purpose-built for the SDPi ecosystem. For a product team the practical message is simple: build against the standard and the published test definitions, and expect the supporting tools to keep improving under the Caliper umbrella.
+**Gemini** is not a test tool. It is the joint HL7 and IHE device interoperability programme under which the SDPi profiles, their test plans and the plugathons are developed. The tools are separate: the Gazelle platform used at IHE Connectathons, and the open-source SDC tools that the community brings to plugathons, for example the `SDCcc` conformance checker and the `sdc11073` and `SDCri` reference implementations.
 
-## The testing progression
+Tooling hosted by Caliper for the SDPi community is planned. For a product team this changes little: build against the standard and the published test definitions, and expect the supporting tools to improve over time.
 
-SDPi testing follows a staged progression, from solo self-testing toward multi-vendor, community validation. Each stage increases confidence and realism:
+## The testing stages
 
-| Stage | What happens | Confidence gained |
-|-------|--------------|-------------------|
-| **PAT** | Pre-event / self-assessment testing against the test definitions, on your own. | "My implementation passes the defined tests." |
-| **CAT** | Tool-assisted / connectathon-style testing, often with a partner or reference system. | "I interoperate with at least one other system." |
-| **CA** | Conformity assessment — a more formal evaluation of conformance. | "My conformance has been independently assessed." |
-| **Projectathons** | Supervised multi-vendor interoperability events. | "I interoperate with many vendors, under realistic conditions." |
+Testing moves from preparatory work on your own to multi-vendor events and formal assessment.
 
-> **⚑ Naming note**
-> The exact definitions and scope of the PAT / CAT / CA stages are being finalised with Caliper. The *progression* — self-test → assisted/peer test → conformity assessment → community projectathon — is the stable concept to carry forward; the labels may be refined.
+| Stage | What happens | What it demonstrates |
+|-------|--------------|----------------------|
+| **Preparatory testing** | You test against the published test definitions, on your own or with a partner system, before any event. | The implementation passes the defined tests. |
+| **PAT (Plugathon)** | An informal event for developers. Implementers bring systems that are still in development, resolve technical issues together and improve test cases and tooling. | The implementation works with others, and you know what to fix. |
+| **CAT (Connectathon)** | A formal IHE testing event. Vendors run monitored conformance and interoperability tests against each other, managed in Gazelle. | The implementation passed supervised tests with several partners. |
+| **CA (Conformity assessment)** | A formal evaluation of a product's conformance. | Conformance has been independently assessed. |
+| **Projectathon** | A testing event organised for a specific deployment project or programme. | The implementation meets the requirements of that project. |
 
-## Why community testing events improve quality
+PAT and CAT are the names of events. Testing on your own and with a partner is how you prepare for them. The exact scope of each stage in the Caliper programme is still being defined. The order (preparatory testing, plugathon, connectathon, conformity assessment) is stable.
 
-A projectathon does something no lab can: it puts your device in a room with many other vendors' implementations and surfaces the disagreements that only appear under real diversity — subtly different MDIB modelling, edge-case discovery behaviour, alerting mismatches. These events are an **enablement asset**, not just a compliance checkbox: teams routinely leave with a sharper implementation and relationships with other implementers.
+## What testing events add
 
-## A field perspective: what to actually test
+At a plugathon or a connectathon your implementation meets many others. Differences appear that do not show in a lab: an MDIB modelled in a slightly different way, discovery behaviour in edge cases, mismatches in alerting. Teams usually leave with a list of fixes and with contacts among the other implementers.
 
-Grounded in hands-on SDC work, these are the test areas that repay early attention:
+## What to test first
 
-- **Discovery first** — verify WS-Discovery (multicast route, network adapter, firewall) before building features; silent discovery failures waste the most time.
-- **Latency early** — benchmark real-time data as soon as a provider + consumer exist; waveform performance depends on getting batch sizing right.
-- **Connection robustness** — single- and multi-device stability, range boundaries, reconnection behaviour.
-- **Metadata & semantics** — units, accuracy, acquisition intervals, and that MDIB metadata matches the real device.
-- **Waveform integrity** — sample ordering, sampling rate, no duplicates, visible timestamp gaps.
+- **Discovery.** Verify WS-Discovery (multicast routing, network adapter, firewall) before building features. Discovery failures often produce no error message and are slow to diagnose.
+- **Latency.** Measure the delivery of live data as soon as a provider and a consumer exist. Waveform performance depends on the batch size chosen.
+- **Connection robustness.** Check stability with one device and with several, and check reconnection behaviour.
+- **Metadata and semantics.** Check units, accuracy and acquisition intervals, and check that the MDIB metadata matches the real device.
+- **Waveform integrity.** Check sample order and sampling rate, and check for duplicates and gaps in the timestamps.
 
-And make it continuous, not ceremonial: fold the conformance tests into your regular regression suite, and re-run them after every MDIB change. An interoperability test that runs once before an event catches one class of bug; the same test running in CI catches regressions for the life of the product.
+Run these tests continuously. Add the conformance tests to the regular regression suite and repeat them after every change to the MDIB. A test that runs once before an event finds the defects present on that day. The same test in continuous integration finds regressions for the life of the product.
 
-## How to engage with Caliper testing resources
+## How to take part
 
-The practical path: build against the current test definitions, use the available Gazelle/Gemini tooling to self-test (PAT), find a partner system to test against (CAT), and register for the next projectathon to validate broadly. Caliper member organisations can help you prepare for and get the most out of these events.
-
----
-
-## ✓ Learning outcomes
-
-By the end of this module you can:
-
-- Recognize the major testing stages in the SDPi and Caliper ecosystem.
-- Understand how tooling connects product development to deployment readiness.
-- See testing events as an enablement asset, not just a compliance step.
-
-## What to do next
-
-You've seen how implementation work is verified. The remaining modules cover **Phase 3 — Deployment Readiness**: the assurance topics that must be addressed before anything goes near a patient. (If you're following the Implementation Readiness bundle, M9 Implementation Pathways is coming soon.)
-
-**→ Continue to [Module 6 · Regulatory Overview](module-6-regulatory-overview.md)**
+Build against the current test definitions. Test on your own with the open-source SDC tools and reference implementations, and test against a partner system. Bring the implementation to a plugathon to work through issues with other implementers. Then take part in Connectathon testing and, where relevant, in a projectathon. Upcoming events can be asked about on the [Caliper mailing list](https://lists.hl7.org/wws/info/caliper-accelerator).
 
 ---
 
-*Caliper SDPi Microlearning Series · Draft for Caliper review · v0.1 · 2026.*
+Next: [Module 6 · Regulatory Overview](module-6-regulatory-overview.md), the first of the Deployment Readiness modules. If you are following the Implementation Readiness phase, you can go to [Module 9 · Implementation Pathways](module-9-implementation-pathways.md) first.
